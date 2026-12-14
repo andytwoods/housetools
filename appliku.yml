@@ -17,6 +17,8 @@ build_settings:
       source: manual
     - name: VOICE_MONKEY_TOKEN
       source: manual
+    - name: TV_RELAY_TOKEN
+      source: manual
     - name: SMARTTHINGS_CLIENT_ID
       source: manual
     - name: SMARTTHINGS_CLIENT_SECRET

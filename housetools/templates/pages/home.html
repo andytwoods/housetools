@@ -30,6 +30,15 @@
       Loading Alexa stuff...
     </div>
 
+    <div
+      hx-post="/tv/"
+      hx-trigger="load"
+      hx-swap="outerHTML"
+      hx-vals='{"first": true}'
+    >
+      Loading TV messages...
+    </div>
+
     {% comment %}
       Typed Alexa voice commands are switched off: the unofficial Amazon web
       API needs a hand-pasted ALEXA_COOKIE that Amazon expires, and it has

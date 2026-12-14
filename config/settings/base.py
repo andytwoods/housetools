@@ -92,6 +92,7 @@ LOCAL_APPS = [
     "housetools.users",
     "dns.apps.DnsConfig",
     "soundbar.apps.SoundbarConfig",
+    "tv.apps.TvConfig",
     "config",
 ]
 # https://docs.djangoproject.com/en/dev/ref/settings/#installed-apps
@@ -306,6 +307,10 @@ ALEXA_LOCALE = env.str('ALEXA_LOCALE', default='en-GB')
 
 # Shared secret the Garmin watch app sends as "Authorization: Bearer <token>".
 WATCH_TOKEN = env.str('WATCH_TOKEN', default='')
+
+# Shared secret the home-server relay sends to /tv/next/ and /tv/result/
+# (relay/tv_relay.py). Empty means the relay endpoints refuse everything.
+TV_RELAY_TOKEN = env.str('TV_RELAY_TOKEN', default='')
 
 # Huey, for the scheduled jobs (soundbar/tasks.py).
 #
