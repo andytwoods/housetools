@@ -74,8 +74,9 @@ def main():
         while time.monotonic() < end:
             try:
                 msg = post("/tv/next/", token).get("message")
-                if msg and msg.get("mode") in ("toast", "alert"):
-                    result = show(msg["mode"], msg["text"])
+                if msg and msg.get("mode") in ("toast", "alert", "pause"):
+                    command = msg["mode"] + (" chime" if msg.get("chime") else "")
+                    result = show(command, msg["text"])
                     log(msg["id"], msg["mode"], result)
                     post("/tv/result/", token, {"id": msg["id"], "result": result})
                     continue  # drain the queue before sleeping

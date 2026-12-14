@@ -36,7 +36,7 @@ def test_next_claims_oldest_once(client):
     first = TvMessage.objects.create(text="one")
     TvMessage.objects.create(text="two", mode="alert")
     body = json.loads(_next(client, **AUTH).content)
-    assert body["message"] == {"id": first.id, "text": "one", "mode": "toast"}
+    assert body["message"] == {"id": first.id, "text": "one", "mode": "toast", "chime": False}
     assert json.loads(_next(client, **AUTH).content)["message"]["text"] == "two"
     assert json.loads(_next(client, **AUTH).content)["message"] is None
 
@@ -74,3 +74,11 @@ def test_panel_queues_and_cleans(admin_client):
 def test_panel_rejects_empty(admin_client):
     admin_client.post("/tv/", {"text": "   "})
     assert not TvMessage.objects.exists()
+
+
+def test_panel_pause_with_chime(admin_client, client):
+    admin_client.post("/tv/", {"text": "Come here", "mode": "pause", "chime": "on"})
+    m = TvMessage.objects.get()
+    assert (m.mode, m.chime) == ("pause", True)
+    body = json.loads(_next(client, **AUTH).content)
+    assert body["message"]["mode"] == "pause" and body["message"]["chime"] is True

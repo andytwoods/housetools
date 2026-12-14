@@ -41,7 +41,8 @@ def panel(request):
         mode = TvMessage.TOAST
     if not text:
         return _panel(request, note="Type a message.")
-    TvMessage.objects.create(text=text, mode=mode, created_by=request.user)
+    TvMessage.objects.create(text=text, mode=mode, chime=bool(request.POST.get("chime")),
+                             created_by=request.user)
     return _panel(request, note="Queued. It shows within a few seconds if the TV is on.")
 
 
@@ -61,7 +62,8 @@ def next_message(request):
             return JsonResponse({"ok": True, "message": None})
         msg.claimed = now
         msg.save(update_fields=["claimed"])
-    return JsonResponse({"ok": True, "message": {"id": msg.id, "text": msg.text, "mode": msg.mode}})
+    return JsonResponse({"ok": True, "message": {"id": msg.id, "text": msg.text, "mode": msg.mode,
+                                                 "chime": msg.chime}})
 
 
 @csrf_exempt

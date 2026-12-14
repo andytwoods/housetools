@@ -12,10 +12,13 @@ class TvMessage(models.Model):
 
     TOAST = "toast"
     ALERT = "alert"
-    MODES = [(TOAST, "Pop-up in the corner"), (ALERT, "Full-screen, with OK")]
+    PAUSE = "pause"
+    MODES = [(TOAST, "Pop-up in the corner"), (ALERT, "Full-screen, with OK"),
+             (PAUSE, "Pause the programme, full-screen, Resume")]
 
     text = models.CharField(max_length=300)
     mode = models.CharField(max_length=5, choices=MODES, default=TOAST)
+    chime = models.BooleanField(default=False)
     created = models.DateTimeField(auto_now_add=True)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True,
                                    on_delete=models.SET_NULL)
